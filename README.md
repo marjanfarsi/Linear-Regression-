@@ -14,14 +14,14 @@ $$
 
 Which yields a matrix such as: 
 
-\[
+$$
 S =
 \begin{bmatrix}
 \mathrm{Var}(X_1) & \mathrm{Cov}(X_1, X_2) & \mathrm{Cov}(X_1, X_3) \\
 \mathrm{Cov}(X_2, X_1) & \mathrm{Var}(X_2) & \mathrm{Cov}(X_2, X_3) \\
 \mathrm{Cov}(X_3, X_1) & \mathrm{Cov}(X_3, X_2) & \mathrm{Var}(X_3)
 \end{bmatrix}
-\]
+$$
 
 We compute the covariance matrix to understand how our predictors move together, S contains all the pairwise relationships between predictors, and as we will see next, it's eigenvectors will reveal how those relationships combine to form independent, uncorrelated "main" directions of variation known as principal components!  Next we will perform an eigendecompostion of S 
 
