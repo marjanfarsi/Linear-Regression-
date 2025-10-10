@@ -50,13 +50,13 @@ $$
 
 The resulting Z matrix looks like:
 
-\[
+$$
 Z = \begin{bmatrix}
 \vert & \vert & & \vert \\
 Z_1 & Z_2 & \cdots & Z_p \\
 \vert & \vert & & \vert
 \end{bmatrix} = XV
-\]
+$$
 
 
 
