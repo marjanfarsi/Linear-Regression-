@@ -8,9 +8,9 @@ So how does PCR actually work? The first step of PCR starts by applying Principa
 
 To apply PCA, we start with a centered predictor matrix X, where each of the column means are equal to zero. Then we compute the sample covariance matrix of X called S, which is similar to calculating variance(X). This can be computed by using the formula:
 
-\[
+$$
 S = \frac{1}{n-1} X^{\top} X
-\]
+$$
 
 Which yields a matrix such as: 
 
