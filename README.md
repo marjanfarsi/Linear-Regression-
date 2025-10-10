@@ -1,102 +1,80 @@
-# Principal Component Analysis - Interactive Demo
+# PCR
 
-An interactive web application comparing **Principal Components Regression (PCR)** and **Partial Least Squares (PLS)** regression methods using synthetic data.
+## Introduction sentence:
+In an ideal world, as data scientist creating regression models, we would be able to plug in predictiors into our model and obtain stable and reliable estimates as a result. However, in practice, real data tends to be messy and predictors often overlap in the information they carry which can lead to multicollinearity that destabilizes our model's estimates leading to unreliable results. When predictors are highly correlated, Principal Components Regression (PCR) helps us stabilize these models by transforming multicolinear predictors into uncorrelated components before fitting. 
 
-## Features
+## PCA Process
+So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called X, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our X matrix which gives us our new principal components. 
 
-- **Interactive Data Generation**: Adjust sample size, number of predictors, correlation, and noise levels
-- **Real-time Visualization**: See how PCR and PLS behave with different parameters
-- **Comparative Analysis**: Side-by-side comparison of PCR vs PLS performance
-- **Educational Write-ups**: Each section includes explanations of the methodology
+To apply PCA, we start with a centered predictor matrix X, where each of the column means are equal to zero. Then we compute the sample covariance matrix of X called S, which is similar to calculating variance(X). This can be computed by using the formula:
 
-## Technology Stack
+\[
+S = \frac{1}{n-1} X^{\top} X
+\]
 
-- **Dash** (instead of Streamlit for better hosting capabilities)
-- **Plotly** for interactive visualizations
-- **scikit-learn** for PCA and PLS implementations
-- **NumPy & Pandas** for data manipulation
+Which yields a matrix such as: 
 
-## Installation
+\[
+S =
+\begin{bmatrix}
+\mathrm{Var}(X_1) & \mathrm{Cov}(X_1, X_2) & \mathrm{Cov}(X_1, X_3) \\
+\mathrm{Cov}(X_2, X_1) & \mathrm{Var}(X_2) & \mathrm{Cov}(X_2, X_3) \\
+\mathrm{Cov}(X_3, X_1) & \mathrm{Cov}(X_3, X_2) & \mathrm{Var}(X_3)
+\end{bmatrix}
+\]
 
-1. Clone this repository:
-```bash
-git clone https://github.com/alameenp/Principal_component_analysis.git
-cd Principal_component_analysis
-```
+We compute the covariance matrix to understand how our predictors move together, S contains all the pairwise relationships between predictors, and as we will see next, it's eigenvectors will reveal how those relationships combine to form independent, uncorrelated "main" directions of variation known as principal components!  Next we will perform an eigendecompostion of S 
 
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+Now that we have the coviance matrix S, we can start analyzing how our predictors vray together across all possible direction in the data. The idea is to find directions in this space where the data varies the most, these directions represent the strongest patterns almost like the "axes" of variation. Mathematically, we find these directions by performing an eigen-decomposition of S:
 
-## Running the App
+\[
+S v_j = \lambda_j v_j
+\]
 
-Run the application with:
-```bash
-python pca_app.py
-```
+Here each eigenvector vj defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue λj tells us how much variance the data has along that direction. 
 
-Then open your browser and navigate to:
-```
-http://localhost:8050
-```
+The eigenvector with the largest eigenvalue points to the first principal component, which is the direction where the data varies the most! After decomposing the covariance matrix, we sort the eigenvalues from largest to smallest. The eigenvector with the largest eigenvalue becomes aligned with the first principal component (PC-1), the next largest becomes PC-2, and so on.
 
-## Why Dash Instead of Streamlit?
+After identifying the eigenvectors and sorting them by descending eigenvalues 
+with the largest eigenvalues first, we stack them together to form a new matrix of directions called V:
 
-- **Better for Production**: Dash is built on Flask and is more production-ready
-- **No Timeout Issues**: Unlike Streamlit, Dash doesn't have hosting timeout problems
-- **More Flexible**: Better control over layout and callbacks
-- **Enterprise Support**: Widely used in production environments
+\[
+V = [v_1, v_2, \dots, v_p]
+\]
 
-## Deployment Options
+Again each eigenvector vj represents a new axis in our predictor space aligned with a principal component direction. Then we can project our original predictor matrix X onto these new axes to obtain the principal components. We can think of vj's as the arrows showing the new axis directions and Zj as the shadows or projections of our data onto that arrow. In matrix multiplication, the projection occurs as:
 
-Dash apps can be easily deployed to:
-- **Heroku**
-- **AWS Elastic Beanstalk**
-- **Google Cloud Platform**
-- **Azure App Service**
-- **Dash Enterprise** (commercial solution)
-- **PythonAnywhere**
-- **Render**
+\[
+Z = XV
+\]
 
-## How to Use
+The resulting Z matrix looks like:
 
-1. **Adjust Data Parameters**: Use the sliders on the left sidebar to:
-   - Change the number of samples (n)
-   - Adjust the number of predictors (p)
-   - Modify correlation between predictors
-   - Set noise level
+\[
+Z =
+\begin{bmatrix}
+| & | &  & | \\
+Z_1 & Z_2 & \cdots & Z_p \\
+| & | &  & |
+\end{bmatrix}
+=
+X V
+\]
 
-2. **Set Component Numbers**: 
-   - PCR Components (m): Number of principal components to use
-   - PLS Components (m): Number of PLS components to use
+After projecting onto our new axes, each column of Z corresponds to one principal component! For example Z1 is our first principal component, Z2 the second, and so on. These new principal components that we have created are uncorrelated with each other, since their directions (from the eigenvectors) are orthogonal. Additionally, since we have ordered these by their eigenvalues (how much variance they explain) we know that the first few components (such as PC-1, PC-2, PC-3) usually capture most of the variance in the original predictors, while later components often represent noise or redundant information. So in practice, we often only keep the first k-components which explain a high proportion of total variance which reduces the dimensions of our predictor space.
 
-3. **Generate Data**: Click the "Generate New Data" button to create new synthetic dataset
+## Principal Components Regression (PCR)
+Whew! After all that work, through PCA we have transformed our original predictors intro principal components and we can now use these variables as inputs in our new regression model. Recall that our matrix Z = XV contains all the principal components, ordered by how much variance the explain. Now instead of regressing the response Y on our original predictors \(X_1, X_2, …, X_p\), we regress Y on the first few principal components \(Z_1, Z_2, …, Z_k\)
 
-4. **Analyze Results**:
-   - View scree plots showing variance explained
-   - Compare actual vs predicted scatter plots
-   - Observe how different parameters affect model performance
+Now our new model can be written as 
 
-## Understanding the Methods
+\[
+Y = \beta_0 + \beta_1 Z_1 + \beta_2 Z_2 + \cdots + \beta_k Z_k + \varepsilon
+\]
 
-### PCR (Principal Components Regression)
-- First performs PCA on X (ignoring y)
-- Finds directions of maximum variance
-- Then regresses y on the principal components
-- Good when predictors are highly correlated
+Importantly, these top k-components summarize most of the useful variation in predictors while eliminating multicolinearity. By regressing onto \(Z_1, Z_2, …, Z_k\), PCR focuses only on the directions in the predictor space that carry the majority of the information, which improves our model stability and reduces overfitting. 
 
-### PLS (Partial Least Squares)
-- Finds directions that maximize covariance with y
-- Considers both X and y simultaneously
-- Often performs better with fewer components
-- Especially useful when signal in y lies in low-variance directions of X
+## PCR Drawbacks and Considerations
+However there are drawbacks that you should be aware of when applying PCR in your regression model. Because PCA is unsupervised (it doesn't use Y when forming the components), the components with the most variance in X aren't always the best for predicting Y.
 
-## License
-
-MIT License
-
-## Author
-
-Alameen Pandikasala
-
+Choosing the right number of components k is also very important, if we choose too few components we risk underfitting the data, on the otherhand if we choose too many components we might reintroduce noise or instability in the model. So typically we pick k by using cross-validation* which selects the number of components that yields the best predictive perfomance.
