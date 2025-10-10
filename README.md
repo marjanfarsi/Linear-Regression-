@@ -27,9 +27,9 @@ We compute the covariance matrix to understand how our predictors move together,
 
 Now that we have the coviance matrix S, we can start analyzing how our predictors vray together across all possible direction in the data. The idea is to find directions in this space where the data varies the most, these directions represent the strongest patterns almost like the "axes" of variation. Mathematically, we find these directions by performing an eigen-decomposition of S:
 
-\[
+$$
 S v_j = \lambda_j v_j
-\]
+$$
 
 Here each eigenvector vj defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue λj tells us how much variance the data has along that direction. 
 
@@ -38,19 +38,19 @@ The eigenvector with the largest eigenvalue points to the first principal compon
 After identifying the eigenvectors and sorting them by descending eigenvalues 
 with the largest eigenvalues first, we stack them together to form a new matrix of directions called V:
 
-\[
+$$
 V = [v_1, v_2, \dots, v_p]
-\]
+$$
 
 Again each eigenvector vj represents a new axis in our predictor space aligned with a principal component direction. Then we can project our original predictor matrix X onto these new axes to obtain the principal components. We can think of vj's as the arrows showing the new axis directions and Zj as the shadows or projections of our data onto that arrow. In matrix multiplication, the projection occurs as:
 
-\[
+$$
 Z = XV
-\]
+$$
 
 The resulting Z matrix looks like:
 
-\[
+$$
 Z =
 \begin{bmatrix}
 | & | &  & | \\
@@ -59,7 +59,7 @@ Z_1 & Z_2 & \cdots & Z_p \\
 \end{bmatrix}
 =
 X V
-\]
+$$
 
 After projecting onto our new axes, each column of Z corresponds to one principal component! For example Z1 is our first principal component, Z2 the second, and so on. These new principal components that we have created are uncorrelated with each other, since their directions (from the eigenvectors) are orthogonal. Additionally, since we have ordered these by their eigenvalues (how much variance they explain) we know that the first few components (such as PC-1, PC-2, PC-3) usually capture most of the variance in the original predictors, while later components often represent noise or redundant information. So in practice, we often only keep the first k-components which explain a high proportion of total variance which reduces the dimensions of our predictor space.
 
@@ -68,9 +68,9 @@ Whew! After all that work, through PCA we have transformed our original predicto
 
 Now our new model can be written as 
 
-\[
+$$
 Y = \beta_0 + \beta_1 Z_1 + \beta_2 Z_2 + \cdots + \beta_k Z_k + \varepsilon
-\]
+$$
 
 Importantly, these top k-components summarize most of the useful variation in predictors while eliminating multicolinearity. By regressing onto \(Z_1, Z_2, …, Z_k\), PCR focuses only on the directions in the predictor space that carry the majority of the information, which improves our model stability and reduces overfitting. 
 
