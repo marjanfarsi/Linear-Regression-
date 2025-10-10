@@ -4,7 +4,7 @@
 In an ideal world, as data scientist creating regression models, we would be able to plug in predictiors into our model and obtain stable and reliable estimates as a result. However, in practice, real data tends to be messy and predictors often overlap in the information they carry which can lead to multicollinearity that destabilizes our model's estimates leading to unreliable results. When predictors are highly correlated, Principal Components Regression (PCR) helps us stabilize these models by transforming multicolinear predictors into uncorrelated components before fitting. 
 
 ## PCA Process
-So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called X, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our X matrix which gives us our new principal components. 
+So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called X, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our $X$ matrix which gives us our new principal components. 
 
 To apply PCA, we start with a centered predictor matrix X, where each of the column means are equal to zero. Then we compute the sample covariance matrix of X called S, which is similar to calculating variance(X). This can be computed by using the formula:
 
