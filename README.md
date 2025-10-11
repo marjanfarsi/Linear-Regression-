@@ -31,7 +31,7 @@ $$
 S v_j = \lambda_j v_j
 $$
 
-Here each eigenvector vj defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue $$\lambda_j$$ tells us how much variance the data has along that direction. 
+Here each eigenvector $$v_j$$ defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue $$\lambda_j$$ tells us how much variance the data has along that direction. 
 
 The eigenvector with the largest eigenvalue points to the first principal component, which is the direction where the data varies the most! After decomposing the covariance matrix, we sort the eigenvalues from largest to smallest. The eigenvector with the largest eigenvalue becomes aligned with the first principal component $$(PC-1)$$, the next largest becomes $$PC-2$$, and so on.
 
@@ -42,13 +42,13 @@ $$
 V = [v_1, v_2, \dots, v_p]
 $$
 
-Again each eigenvector $$vj$$ represents a new axis in our predictor space aligned with a principal component direction. Then we can project our original predictor matrix $$X$$ onto these new axes to obtain the principal components. We can think of $$vj$$'s as the arrows showing the new axis directions and $$Zj$$ as the shadows or projections of our data onto that arrow. In matrix multiplication, the projection occurs as:
+Again each eigenvector $$vj$$ represents a new axis in our predictor space aligned with a principal component direction. Then we can project our original predictor matrix $$X$$ onto these new axes to obtain the principal components. We can think of $$v_j$$'s as the arrows showing the new axis directions and $$Z_j$$ as the shadows or projections of our data onto that arrow. In matrix multiplication, the projection occurs as:
 
 $$
 Z = XV
 $$
 
-The resulting Z matrix looks like:
+The resulting $$Z$$ matrix looks like:
 
 $$
 Z = \begin{bmatrix}
@@ -58,10 +58,13 @@ Z_1 & Z_2 & \cdots & Z_p \\
 \end{bmatrix} = XV
 $$
 
-After projecting onto our new axes, each column of Z corresponds to one principal component! For example Z1 is our first principal component, Z2 the second, and so on. These new principal components that we have created are uncorrelated with each other, since their directions (from the eigenvectors) are orthogonal. Additionally, since we have ordered these by their eigenvalues (how much variance they explain) we know that the first few components (such as PC-1, PC-2, PC-3) usually capture most of the variance in the original predictors, while later components often represent noise or redundant information. So in practice, we often only keep the first k-components which explain a high proportion of total variance which reduces the dimensions of our predictor space.
+
+
+
+After projecting onto our new axes, each column of $$Z$$ corresponds to one principal component! For example $$Z_1$$ is our first principal component, $$Z_2$$ the second, and so on. These new principal components that we have created are uncorrelated with each other, since their directions (from the eigenvectors) are orthogonal. Additionally, since we have ordered these by their eigenvalues (how much variance they explain) we know that the first few components (such as PC-1, PC-2, PC-3) usually capture most of the variance in the original predictors, while later components often represent noise or redundant information. So in practice, we often only keep the first k-components which explain a high proportion of total variance which reduces the dimensions of our predictor space.
 
 ## Principal Components Regression (PCR)
-Whew! After all that work, through PCA we have transformed our original predictors intro principal components and we can now use these variables as inputs in our new regression model. Recall that our matrix Z = XV contains all the principal components, ordered by how much variance the explain. Now instead of regressing the response Y on our original predictors $\(X_1, X_2, …, X_p\)$, we regress Y on the first few principal components $\(Z_1, Z_2, …, Z_k\)$
+Whew! After all that work, through PCA we have transformed our original predictors intro principal components and we can now use these variables as inputs in our new regression model. Recall that our matrix $$Z = XV$$ contains all the principal components, ordered by how much variance the explain. Now instead of regressing the response $$Y$$ on our original predictors $$X_1, X_2, …, X_p$$, we regress Y on the first few principal components $$Z_1, Z_2, …, Z_k$$
 
 Now our new model can be written as 
 
@@ -69,9 +72,9 @@ $$
 Y = \beta_0 + \beta_1 Z_1 + \beta_2 Z_2 + \cdots + \beta_k Z_k + \varepsilon
 $$
 
-Importantly, these top k-components summarize most of the useful variation in predictors while eliminating multicolinearity. By regressing onto $\(Z_1, Z_2, …, Z_k\)$, PCR focuses only on the directions in the predictor space that carry the majority of the information, which improves our model stability and reduces overfitting. 
+Importantly, these top k-components summarize most of the useful variation in predictors while eliminating multicolinearity. By regressing onto $$Z_1, Z_2, …, Z_k$$, PCR focuses only on the directions in the predictor space that carry the majority of the information, which improves our model stability and reduces overfitting. 
 
 ## PCR Drawbacks and Considerations
-However there are drawbacks that you should be aware of when applying PCR in your regression model. Because PCA is unsupervised (it doesn't use Y when forming the components), the components with the most variance in X aren't always the best for predicting Y.
+However there are drawbacks that you should be aware of when applying PCR in your regression model. Because PCA is unsupervised (it doesn't use Y when forming the components), the components with the most variance in $$X$$ aren't always the best for predicting Y.
 
 Choosing the right number of components k is also very important, if we choose too few components we risk underfitting the data, on the otherhand if we choose too many components we might reintroduce noise or instability in the model. So typically we pick k by using cross-validation* which selects the number of components that yields the best predictive perfomance.
