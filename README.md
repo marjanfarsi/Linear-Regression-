@@ -4,7 +4,7 @@
 In an ideal world, as data scientist creating regression models, we would be able to plug in predictiors into our model and obtain stable and reliable estimates as a result. However, in practice, real data tends to be messy and predictors often overlap in the information they carry which can lead to multicollinearity that destabilizes our model's estimates leading to unreliable results. When predictors are highly correlated, Principal Components Regression (PCR) helps us stabilize these models by transforming multicolinear predictors into uncorrelated components before fitting. 
 
 ## PCA Process
-So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called X, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our $$X$$ matrix which gives us our new principal components. 
+So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called $$X$$, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our $$X$$ matrix which gives us our new principal components. 
 
 To apply PCA, we start with a centered predictor matrix $$X$$, where each of the column means are equal to zero. Then we compute the sample covariance matrix of $$X$$ called $$S$$, which is similar to calculating variance($$X$$). This can be computed by using the formula:
 
@@ -23,7 +23,7 @@ S =
 \end{bmatrix}
 $$
 
-We compute the covariance matrix to understand how our predictors move together, $$S$$ contains all the pairwise relationships between predictors, and as we will see next, it's eigenvectors will reveal how those relationships combine to form independent, uncorrelated "main" directions of variation known as principal components!  Next we will perform an eigendecompostion of S 
+We compute the covariance matrix to understand how our predictors move together, $$S$$ contains all the pairwise relationships between predictors, and as we will see next, it's eigenvectors will reveal how those relationships combine to form independent, uncorrelated "main" directions of variation known as principal components!  Next we will perform an eigendecompostion of $$S$$ 
 
 Now that we have the coviance matrix $$S$$, we can start analyzing how our predictors vray together across all possible direction in the data. The idea is to find directions in this space where the data varies the most, these directions represent the strongest patterns almost like the "axes" of variation. Mathematically, we find these directions by performing an eigen-decomposition of $$S$$:
 
@@ -31,7 +31,7 @@ $$
 S v_j = \lambda_j v_j
 $$
 
-Here each eigenvector vj defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue λj tells us how much variance the data has along that direction. 
+Here each eigenvector vj defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue $$\lambda_j$$ tells us how much variance the data has along that direction. 
 
 The eigenvector with the largest eigenvalue points to the first principal component, which is the direction where the data varies the most! After decomposing the covariance matrix, we sort the eigenvalues from largest to smallest. The eigenvector with the largest eigenvalue becomes aligned with the first principal component $$(PC-1)$$, the next largest becomes $$PC-2$$, and so on.
 
