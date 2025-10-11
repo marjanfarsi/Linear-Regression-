@@ -113,7 +113,7 @@ $$
 \max_{w_j} \, \mathrm{Cov}(X w_j, Y)^2
 $$
 
-Now instead of principal components, we have latent components $$t_j$$, where $$t_j = Xw_j$$ and each component explains parts of $$X$$ that are the most relevant for predicting $$Y$$. The latent components $$t_1, t_2, …, t_k$$ summarize both variation in $$X$$ and predictive power of $$Y$$. After getting these components, we regress Y onto the latent components (just like PCR) and so the new PLS model can be written as 
+Now instead of principal components, we have latent components $$t_j$$, where $$t_j = Xw_j$$ and each component explains parts of $$X$$ that are the most relevant for predicting $$Y$$. The latent components $$t_1, t_2, …, t_k$$ summarize both variation in $$X$$ and predictive power of $$Y$$. After getting these components, we regress $$Y$$ onto the latent components (just like PCR) and so the new PLS model can be written as 
 
 $$
 Y = \beta_0 + \beta_1 t_1 + \beta_2 t_2 + \cdots + \beta_k t_k + \varepsilon
