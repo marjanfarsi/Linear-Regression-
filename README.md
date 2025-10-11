@@ -107,9 +107,8 @@ Since these components are choosen with Y in mind, PLS generally outperforms PCR
 However, like PCR, there are drawbacks that you should be aware of when applying PLS in your regression model. PLS can be more computationally expensive than PCR, since latent variables mix information from both X and Y. Number of components $k$ need to be determined carefully, usually through cross validation. PLS can overfit if too many components are retained, just like PCR.
 
 The key differences between PCR and PLS are summarized in this table:
-PCR vs PLS comparison table
-$$ 
-\[
+
+$$
 \begin{array}{lcc}
 \hline
 \textbf{Aspect} & \textbf{PCR} & \textbf{PLS} \\
@@ -120,8 +119,8 @@ $$
 \text{Better for prediction} & \text{Sometimes} & \text{Often (esp. when predictors are noisy or correlated)} \\
 \hline
 \end{array}
-\]
 $$
+
 
 ## References 
 
