@@ -118,10 +118,10 @@ $$
 Y = \beta_0 + \beta_1 t_1 + \beta_2 t_2 + \cdots + \beta_k t_k + \varepsilon
 $$
 
-Since these components are choosen with Y in mind, PLS generally outperforms PCR when only a few components are used or when the variable directions in X are not very predictive.
+Since these components are choosen with $$Y$$ in mind, PLS generally outperforms PCR when only a few components are used or when the variable directions in $$X$$ are not very predictive.
 
 ## PLS Drawbacks and Considerations
-However, like PCR, there are drawbacks that you should be aware of when applying PLS in your regression model. PLS can be more computationally expensive than PCR, since latent variables mix information from both X and Y. Number of components $k$ need to be determined carefully, usually through cross validation. PLS can overfit if too many components are retained, just like PCR.
+However, like PCR, there are drawbacks that you should be aware of when applying PLS in your regression model. PLS can be more computationally expensive than PCR, since latent variables mix information from both $$X$$ and $$Y$$. Number of components $$k$$ need to be determined carefully, usually through cross validation. PLS can overfit if too many components are retained, just like PCR.
 
 The key differences between PCR and PLS are summarized in this table:
 
