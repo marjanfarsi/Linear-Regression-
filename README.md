@@ -25,9 +25,13 @@ $$
 
 We compute the covariance matrix to understand how our predictors move together, $$S$$ contains all the pairwise relationships between predictors, and as we will see next, it's eigenvectors will reveal how those relationships combine to form independent, uncorrelated "main" directions of variation known as principal components!  Next we will perform an eigendecompostion of $$S$$ 
 
-[![Multicollinearity Example](https://img.shields.io/badge/View-Interactive_Plot-blue?style=for-the-badge)](https://alameenpandikasala.github.io/Principal-component-regression/multicollinearity_example.html)
-
-**Figure:** Interactive visualization showing correlated predictors demonstrating multicollinearity
+<div align="center">
+  <a href="https://alameenpandikasala.github.io/Principal-component-regression/multicollinearity_example.html">
+    <img src="multicollinearity_example.png" alt="Multicollinearity Example" width="700"/>
+  </a>
+  <br>
+  <em>Click the image to view the interactive plot</em>
+</div>
 
 Now that we have the coviance matrix $$S$$, we can start analyzing how our predictors vray together across all possible direction in the data. The idea is to find directions in this space where the data varies the most, these directions represent the strongest patterns almost like the "axes" of variation. Mathematically, we find these directions by performing an eigen-decomposition of $$S$$:
 

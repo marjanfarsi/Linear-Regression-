@@ -26,6 +26,8 @@ fig.update_layout(width=700, height=500)
 
 # Save as HTML
 fig.write_html('multicollinearity_example.html', include_plotlyjs='cdn')
+# Save as PNG for README
+fig.write_image('multicollinearity_example.png', width=700, height=500, scale=2)
 
 
 from sklearn.decomposition import PCA
@@ -79,6 +81,7 @@ fig.update_layout(
 )
 
 fig.write_html('scree_plot.html', include_plotlyjs='cdn')
+fig.write_image('scree_plot.png', width=750, height=500, scale=2)
 
 from sklearn.preprocessing import StandardScaler
 
@@ -127,6 +130,7 @@ fig.update_traces(marker=dict(size=8, opacity=0.7))
 fig.update_layout(width=750, height=600)
 
 fig.write_html('pca_projection.html', include_plotlyjs='cdn')
+fig.write_image('pca_projection.png', width=750, height=600, scale=2)
 
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import cross_val_score
@@ -179,3 +183,4 @@ fig.add_annotation(
 )
 
 fig.write_html('pcr_performance.html', include_plotlyjs='cdn')
+fig.write_image('pcr_performance.png', width=750, height=500, scale=2)
