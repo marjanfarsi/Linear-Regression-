@@ -15,8 +15,8 @@ In an ideal world, as data scientists creating regression models, we would be ab
     <img src="multicollinearity_example.png" alt="Multicollinearity Example" width="500"/>
   </a>
   <br>
+  <em>Fig 1. Illustration of strong correlation between predictors</em>
 </div>
-
 ## PCA Process
 So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called $$X$$, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our $$X$$ matrix which gives us our new principal components. 
 
@@ -85,6 +85,15 @@ Y = \beta_0 + \beta_1 Z_1 + \beta_2 Z_2 + \cdots + \beta_k Z_k + \varepsilon
 $$
 
 Importantly, these top k-components summarize most of the useful variation in predictors while eliminating multicolinearity. By regressing onto $$Z_1, Z_2, …, Z_k$$, PCR focuses only on the directions in the predictor space that carry the majority of the information, which improves our model stability and reduces overfitting. 
+
+<div align="center">
+  <a href="https://alameenpandikasala.github.io/Principal-component-regression/scree_plot.html">
+    <img src="scree_plot.png" alt="Scree Plot" width="750"/>
+  </a>
+  <br>
+  <em>Fig 2. PC1 captures most of the variance (~90%), followed by PC2 (~9%) and minimal contributions for later components.</em>
+</div>
+
 
 ## PCR Drawbacks and Considerations
 However there are drawbacks that you should be aware of when applying PCR in your regression model. Because PCA is unsupervised (it doesn't use Y when forming the components), the components with the most variance in $$X$$ aren't always the best for predicting Y.
