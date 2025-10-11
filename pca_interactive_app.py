@@ -31,9 +31,9 @@ app.layout = html.Div([
             html.P("Adjust the sliders below to generate a synthetic dataset:"),
             html.Ul([
                 html.Li("Samples (n): number of observations"),
-                html.Li("Predictors (p): dimensionality of X"),
-                html.Li("Correlation factor: pairwise correlation among X columns"),
-                html.Li("Noise level: standard deviation of added Gaussian noise"),
+                html.Li("Number of predictors(p)"),
+                html.Li("Correlation factor: pairwise correlation among predictors"),
+                html.Li("Noise Level: Input parameter controlling the residual error"),
             ]),
             
             html.Div([
