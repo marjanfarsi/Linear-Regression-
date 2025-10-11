@@ -103,9 +103,9 @@ However there are drawbacks that you should be aware of when applying PCR in you
 Choosing the right number of components k is also very important, if we choose too few components we risk underfitting the data, on the otherhand if we choose too many components we might reintroduce noise or instability in the model. To find the best k-components we use a method called cross-validation where the data is repeatedly split into training and testing sets. The model is then fit on the training data and evaluated on the test data (minimize MSE) to determine the optimal number of components k.
 
 ## Partial Least Squares (PLS)
-Although PCR focuses on explaining variance in the predictors X, it does not guarantee these components are useful for predicting our response Y. Partial Least Squares (PLS) addresses this problem by constructing components that maximize the relationship between X and Y directly.
+Although PCR focuses on explaining variance in the predictors $$X$$, it does not guarantee these components are useful for predicting our response $$Y$$. Partial Least Squares (PLS) addresses this problem by constructing components that maximize the relationship between $$X$$ and $$Y$$ directly.
 
-Like PCR, PLS creates new components that are linear combinations of the original predictors in X. However, unlike PCA, these components are built with both X and Y, this makes PLS a supervised method that reduces dimensions. So in PLS, our goal is to find new directions called latent variables that capture as much covariance between X and Y as possible. 
+Like PCR, PLS creates new components that are linear combinations of the original predictors in $$X$$. However, unlike PCA, these components are built with both $$X$$ and $$Y$$, this makes PLS a supervised method that reduces dimensions. So in PLS, our goal is to find new directions called latent variables that capture as much covariance between $$X$$ and $$Y$$ as possible. 
 
 Mathematically, PLS tries to find the weight vectors $$w_j$$ that solve:
 
