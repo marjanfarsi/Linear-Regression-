@@ -17,6 +17,7 @@ In an ideal world, as data scientists creating regression models, we would be ab
   <br>
   <em>Fig 1. Illustration of strong correlation between predictors</em>
 </div>
+
 ## PCA Process
 So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called $$X$$, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our $$X$$ matrix which gives us our new principal components. 
 
