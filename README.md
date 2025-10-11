@@ -1,6 +1,14 @@
 # Principal Component Regression and Partial Least Squares
 ###### Written by: Andrew Lim, Al Ameen Pandikasala, Marjan Farsi 
 
+## 🚀 Interactive Demo
+
+**Want to try it yourself?** We've created an interactive web application to explore PCR and PLS!
+
+👉 **[See Setup Instructions](SETUP.md)** to run the interactive demo on your local machine.
+
+---
+
 ## Introduction
 In an ideal world, as data scientists creating regression models, we would be able to plug in predictiors into our model and obtain stable and reliable estimates as a result. However, in practice, real data tends to be messy and predictors often overlap in the information they carry which can lead to multicollinearity that destabilizes our model's estimates leading to unreliable results. When predictors are highly correlated, Principal Components Regression (PCR) and Partial Least Squares (PLS) helps us stabilize these models by transforming multicolinear predictors into uncorrelated components before fitting. 
 
