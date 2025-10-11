@@ -1,5 +1,5 @@
 # Principal Component Regression and Partial Least Squares
-###### Written by: Andrew Lim, Al Ameen Pandikasala, Marjan Farsi 
+###### Written by: Andrew Lim, Marjan Farsi, Al Ameen Pandikasala 
 
 We have created an accompanying interactive dashboard to explore PCR and PLS in depth.
 
@@ -19,7 +19,7 @@ In an ideal world, as data scientists creating regression models, we would be ab
 </div>
 
 ## PCA Process
-So how does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called $$X$$, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our $$X$$ matrix which gives us our new principal components. 
+How does PCR actually work? The first step of PCR starts by applying Principal Component Analysis (PCA) to the predictor matrix (also known as the design matrix) called $$X$$, the goal here is to find new uncorrelated variables which we call principal components. In other words, we can think of PCA as a linear transformation applied to our $$X$$ matrix which gives us our new principal components. 
 
 The idea is to find directions in the vector space where the data varies the most, these directions represent the strongest patterns almost like the "axes" of variation. 
 To apply PCA, we start with a centered predictor matrix $$X$$, where each of the column means are equal to zero. Then we compute the sample covariance matrix of $$X$$ called $$S$$, which is similar to calculating variance($$X$$). This can be computed by using the formula:
@@ -49,7 +49,7 @@ $$
 
 Here each eigenvector $$v_j$$ defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue $$\lambda_j$$ tells us how much variance the data has along that direction. 
 
-The eigenvector with the largest eigenvalue points to the first principal component, which is the direction where the data varies the most! After decomposing the covariance matrix, we sort the eigenvalues from largest to smallest. The eigenvector with the largest eigenvalue becomes aligned with the first principal component $$(PC-1)$$, the next largest becomes $$(PC-2)$$, and so on.
+The eigenvector with the largest eigenvalue points to the first principal component, which is the direction where the data varies the most! After decomposing the covariance matrix, we sort the eigenvalues from largest to smallest. The eigenvector with the largest eigenvalue becomes aligned with the first principal component $$(PC_1)$$, the next largest becomes $$(PC_2)$$, and so on.
 
 After identifying the eigenvectors and sorting them by descending eigenvalues 
 with the largest eigenvalues first, we stack them together to form a new matrix of directions called $$V$$:
@@ -75,7 +75,7 @@ Z_1 & Z_2 & \cdots & Z_p \\
 $$
 
 
-After projecting onto our new axes, each column of $$Z$$ corresponds to one principal component! For example $$Z_1$$ is our first principal component, $$Z_2$$ the second, and so on. These new principal components that we have created are uncorrelated with each other, since their directions (from the eigenvectors) are orthogonal. Additionally, since we have ordered these by their eigenvalues (how much variance they explain) we know that the first few components (such as PC-1, PC-2, PC-3) usually capture most of the variance in the original predictors, while later components often represent noise or redundant information. So in practice, we often only keep the first k-components which explain a high proportion of total variance which reduces the dimensions of our predictor space.
+After projecting onto our new axes, each column of $$Z$$ corresponds to one principal component! For example $$Z_1$$ is our first principal component, $$Z_2$$ the second, and so on. These new principal components that we have created are uncorrelated with each other, since their directions (from the eigenvectors) are orthogonal. Additionally, since we have ordered these by their eigenvalues (how much variance they explain) we know that the first few components (such as $$PC_1$$, $$PC_2$$, $$PC_3$$) usually capture most of the variance in the original predictors, while later components often represent noise or redundant information. So in practice, we often only keep the first k-components which explain a high proportion of total variance which reduces the dimensions of our predictor space.
 
 ## Principal Components Regression (PCR)
 Whew! After all that work, through PCA we have transformed our original predictors intro principal components and we can now use these variables as inputs in our new regression model. Recall that our matrix $$Z = XV$$ contains all the principal components, ordered by how much variance the explain. Now instead of regressing the response $$Y$$ on our original predictors $$(X_1, X_2, …, X_p)$$, we regress Y on the first few principal components $$(Z_1, Z_2, …, Z_k)$$
