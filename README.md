@@ -107,7 +107,7 @@ Although PCR focuses on explaining variance in the predictors X, it does not gua
 
 Like PCR, PLS creates new components that are linear combinations of the original predictors in X. However, unlike PCA, these components are built with both X and Y, this makes PLS a supervised method that reduces dimensions. So in PLS, our goal is to find new directions called latent variables that capture as much covariance between X and Y as possible. 
 
-Mathematically, PLS tries to find the weight vectors $w_j$ that solve:
+Mathematically, PLS tries to find the weight vectors $$w_j$$ that solve:
 
 $$
 \max_{w_j} \, \mathrm{Cov}(X w_j, Y)^2
