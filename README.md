@@ -48,7 +48,7 @@ $$
 
 Here each eigenvector $$v_j$$ defines a new direction which is a weighted combination of the original predictors, and it's corresponding eigenvalue $$\lambda_j$$ tells us how much variance the data has along that direction. 
 
-The eigenvector with the largest eigenvalue points to the first principal component, which is the direction where the data varies the most! After decomposing the covariance matrix, we sort the eigenvalues from largest to smallest. The eigenvector with the largest eigenvalue becomes aligned with the first principal component $$(PC-1)$$, the next largest becomes $$PC-2$$, and so on.
+The eigenvector with the largest eigenvalue points to the first principal component, which is the direction where the data varies the most! After decomposing the covariance matrix, we sort the eigenvalues from largest to smallest. The eigenvector with the largest eigenvalue becomes aligned with the first principal component $$(PC-1)$$, the next largest becomes $$(PC-2)$$, and so on.
 
 After identifying the eigenvectors and sorting them by descending eigenvalues 
 with the largest eigenvalues first, we stack them together to form a new matrix of directions called $$V$$:
