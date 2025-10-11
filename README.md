@@ -66,8 +66,6 @@ Z_1 & Z_2 & \cdots & Z_p \\
 $$
 
 
-
-
 After projecting onto our new axes, each column of $$Z$$ corresponds to one principal component! For example $$Z_1$$ is our first principal component, $$Z_2$$ the second, and so on. These new principal components that we have created are uncorrelated with each other, since their directions (from the eigenvectors) are orthogonal. Additionally, since we have ordered these by their eigenvalues (how much variance they explain) we know that the first few components (such as PC-1, PC-2, PC-3) usually capture most of the variance in the original predictors, while later components often represent noise or redundant information. So in practice, we often only keep the first k-components which explain a high proportion of total variance which reduces the dimensions of our predictor space.
 
 ## Principal Components Regression (PCR)
