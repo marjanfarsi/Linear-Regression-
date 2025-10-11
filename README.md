@@ -123,7 +123,7 @@ $$
 
 
 ## References
-* Lecture notes from MSDS 601 (Regression Analysis), University of San Francisco — Instructor: Cody Carroll  
+* Lecture notes from MSDS 601 (Linear Regression Analysis), University of San Francisco — Instructor: Cody Carroll  
 * [GraphPad Prism: PCA & PCR Results](https://www.graphpad.com/guides/prism/latest/statistics/stat_pca_pcr_results.htm)  
 * [StatQuest with Josh Starmer – PCA Clearly Explained](https://www.youtube.com/watch?v=FgakZw6K1QQ)  
 * [Wikipedia – Partial Least Squares Regression](https://en.wikipedia.org/wiki/Partial_least_squares_regression)
